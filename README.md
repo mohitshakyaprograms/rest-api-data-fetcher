@@ -8,13 +8,13 @@ Built with **Python, Requests, JSON and MySQL**.
 
 ## What it does
 
-1. **Fetch** — `src/fetcher.py` GETs `/users` and `/posts` from the API
+1. **Fetch**: `src/fetcher.py` GETs `/users` and `/posts` from the API
    (default: JSONPlaceholder) with timeouts, retries with backoff on
    server errors, and clear exceptions on client errors.
-2. **Parse & filter** — `src/parser.py` flattens nested JSON (address,
+2. **Parse & filter**: `src/parser.py` flattens nested JSON (address,
    company) into schema-shaped rows and drops incomplete records and
    posts whose author does not exist.
-3. **Store** — `src/storage.py` bulk-inserts the batch with a single
+3. **Store**: `src/storage.py` bulk-inserts the batch with a single
    `executemany` call per table into a normalised schema: `users` is the
    parent table, `posts` references it by foreign key, so each author is
    stored once. Re-running is safe (upserts on primary key).
@@ -65,7 +65,7 @@ pytest
 ## Example queries
 
 `queries.sql` has the kind of questions this data can answer once it is
-in MySQL — posts per user (JOIN + GROUP BY), above-average authors
+in MySQL: posts per user (JOIN + GROUP BY), above-average authors
 (subquery + HAVING), keyword search over titles, and posts per company.
 
 ## Design decisions
@@ -78,13 +78,13 @@ in MySQL — posts per user (JOIN + GROUP BY), above-average authors
   the pipeline refreshes data instead of crashing on duplicate keys.
 - **Fail fast on 4xx, retry on 5xx.** A 404 will never succeed by
   retrying; a 503 often will. The fetcher treats them differently.
-- **SQLite fallback.** Same storage interface, zero setup — useful for
+- **SQLite fallback.** Same storage interface, zero setup: useful for
   trying the project without installing MySQL first.
 
 ## What I learned
 
-- How much of "working with APIs" is actually error handling — timeouts,
-  status codes and bad records — not the happy-path request.
+- How much of "working with APIs" is actually error handling: timeouts,
+  status codes and bad records, not the happy-path request.
 - Why schema design matters: the queries in `queries.sql` are only
   simple because the tables were normalised first.
 - Writing the parser tests first made the filtering rules explicit
